@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests
+python3 -B -m svcb_rr_check samples/clean.txt
+python3 -B -m svcb_rr_check.cli samples/clean.txt
+python3 -B - <<'PY'
+import sys
+from svcb_rr_check.hygiene import project_tree_problem
+problem = project_tree_problem('.')
+if problem:
+    sys.exit(problem)
+PY

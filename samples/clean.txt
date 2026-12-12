@@ -1,0 +1,2 @@
+# synthetic
+SVCB 1 cdn.invalid alpn=h2,h3 port=443
