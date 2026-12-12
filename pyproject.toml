@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svcb-rr-check"
+version = "0.1.0"
+description = "Check a saved SVCB or HTTPS file for alias mode, duplicate keys, and parameter consistency."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["svcb", "https-rr", "dns", "rfc9460", "service-binding", "alpn"]
+
+[project.scripts]
+svcb-rr-check = "svcb_rr_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/svcb-rr-check"
+Repository = "https://github.com/bde-labs/svcb-rr-check"
+Issues = "https://github.com/bde-labs/svcb-rr-check/issues"
+
+[tool.setuptools]
+packages = ["svcb_rr_check"]
